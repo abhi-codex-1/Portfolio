@@ -13,7 +13,7 @@ const { degToRad: rad } = THREE.MathUtils;
 const LATE = 3; // seconds after the words: too late to move
 const CALM = 1.1; // seconds after the landing until everything is still
 
-export interface Pieces {
+interface Pieces {
   /** Blender's own placement. Everything stands in it. */
   rig: THREE.Group;
   /** Takes a part of the model, in its baked light. */

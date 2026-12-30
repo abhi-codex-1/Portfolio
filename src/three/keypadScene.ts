@@ -75,8 +75,6 @@ function createMaterials() {
   };
 }
 
-export type KeypadScene = Awaited<ReturnType<typeof createScene>>;
-
 export async function createScene(canvas: HTMLCanvasElement, onProgress: (share: number) => void) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.debug.checkShaderErrors = import.meta.env.DEV; // the check makes the page wait for the graphics card
