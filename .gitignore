@@ -1,0 +1,7 @@
+node_modules
+dist
+my-data
+design-source
+*.mp4
+design-*.png
+dashboard-*.png
