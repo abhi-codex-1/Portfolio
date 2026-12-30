@@ -42,6 +42,13 @@ html:has(dialog[open]) .menu { margin-right: var(--bar, 0px); }
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 420px; overflow: hidden; }
 .stage, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
 [data-in] { visibility: hidden; }
+/* The first name on the dark screen, in the box where the 3D word lands (view.word and view.wordZ in keypadScene.ts). --u is the width of its picture. */
+.first { position: absolute; inset: 0; container-type: size; pointer-events: none; }
+.first > div { --u: min(100cqw, 177.78cqh); position: absolute; left: 50%; top: calc(50% - .2583 * var(--u)); display: flex; font: 400 calc(.2651 * var(--u))/1 Anton, "Arial Narrow", sans-serif; text-transform: uppercase; white-space: nowrap; color: #c5331a; translate: -50% -6.41%; scale: 1.0388 1; }
+.first-letter { display: block; }
+@container (orientation: portrait) {
+  .first > div { top: calc(3.5% - 4.01cqw); font-size: 27.01cqw; scale: 1.0332 1; }
+}
 .count { position: absolute; left: 0; right: 0; top: 76%; text-align: center; font-size: 4.6rem; line-height: 1; opacity: 0; pointer-events: none; }
 
 .who { position: absolute; left: 3.5rem; bottom: 5.5rem; width: 21rem; pointer-events: none; }

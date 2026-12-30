@@ -75,8 +75,21 @@ export function runHero({ root, stage, count, onIntro, onKey, onFail, skipped }:
     skip(); // without 3D the words still have to be there
   }
 
+  // They leave the page after the intro and come back with a replay, so this list is a live one.
+  const letters = root.getElementsByClassName('first-letter') as HTMLCollectionOf<HTMLElement>;
+  /** The burst blows the first name apart, from the middle outwards, just before the 3D letters drop in. */
+  function drawFirstName(t: number) {
+    for (let i = 0; i < letters.length; i++) {
+      const side = i - (letters.length - 1) / 2;
+      const p = seg(t, BOOM + Math.abs(side) * 0.03, 0.42), out = 1 - (1 - p) ** 3;
+      letters[i].style.transform = p ? `translate(${side * 34 * out}%, ${(side % 2 ? -46 : -30) * out}%) rotate(${side * 9 * out}deg) scale(${1 + 0.35 * out})` : '';
+      letters[i].style.opacity = String(1 - p);
+    }
+  }
+
   function drawText() {
     const t = skipping ? Infinity : time;
+    drawFirstName(t);
     for (const el of parts) {
       const p = 1 - (1 - clamp((t - Number(el.dataset.in)) / 0.75)) ** 4;
       if ('rise' in el.dataset) el.style.transform = p < 1 ? `translateY(${(1 - p) * 105}%)` : '';

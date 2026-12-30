@@ -13,7 +13,7 @@ export function Hero({ playing, onIntro }: { playing: boolean; onIntro: (playing
   const skipButton = useRef<HTMLButtonElement>(null);
   const controls = useRef<HeroControls>(null);
   const skipped = useRef(false);
-  const { shortcuts } = useSettings();
+  const { shortcuts, motion } = useSettings();
   const [sound, setSoundOn] = useState(false);
   const [chosen, setChosen] = useState<string | null>(null);
   const [far, setFar] = useState(false); // the hint was out of sight when a key was pressed
@@ -84,6 +84,12 @@ export function Hero({ playing, onIntro }: { playing: boolean; onIntro: (playing
 
   return (
     <section id="home" className="hero" ref={root} aria-label="Introduction">
+      {/* The first name fills the dark screen until the burst, where the 3D letters take its place. */}
+      {playing && motion && (
+        <div className="first" aria-hidden="true">
+          <div>{[...profile.firstName].map((letter, i) => <span key={i} className="first-letter">{letter}</span>)}</div>
+        </div>
+      )}
       <div className="stage" ref={stage} aria-hidden="true" />
       <div className="display count" ref={count} aria-hidden="true">0</div>
 
