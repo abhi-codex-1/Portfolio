@@ -64,4 +64,6 @@ I'm a second-year computer science student at Parul University, looking for an i
 
 [Email](mailto:lex.abhijeet14@gmail.com) | [LinkedIn](https://www.linkedin.com/in/abhijeet2102) | [GitHub](https://github.com/abhi-codex-1)
 
-The code is here to read and learn from. Please don't reuse my resume, certificates or personal details.
+## Copyright
+
+Copyright © 2026 Abhijeet Anand. All rights reserved. You're welcome to read the code and learn from it, but please ask before reusing any of it. My resume, certificates and personal details may not be reused. See [LICENSE](LICENSE).
