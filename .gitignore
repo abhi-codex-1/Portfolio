@@ -1,11 +1,18 @@
+# Made again by npm install and npm run build
 node_modules
 dist
+
+# Secrets
+.env
+.env.*
+.vercel
+
+# Private or local only
 my-data
 design-source
-*.mp4
-design-*.png
-dashboard-*.png
 CLAUDE.md
-HANDOFF.md
 .claude
-perf
+
+# Design pictures and videos
+design-*.png
+*.mp4
