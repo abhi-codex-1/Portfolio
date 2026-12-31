@@ -18,7 +18,7 @@ const jobs: Promise<unknown>[] = [];
 
 let busyUntil = 0;
 const busy = (ms: number) => { busyUntil = Math.max(busyUntil, performance.now() + ms); };
-for (const sign of ['scroll', 'wheel', 'touchmove']) addEventListener(sign, () => busy(REST), { passive: true });
+if (typeof window !== 'undefined') for (const sign of ['scroll', 'wheel', 'touchmove']) addEventListener(sign, () => busy(REST), { passive: true });
 async function rest() {
   for (let left; (left = busyUntil - performance.now()) > 0;) await pause(left);
 }

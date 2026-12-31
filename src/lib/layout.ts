@@ -10,4 +10,4 @@ export const useMedia = (query: string) => useSyncExternalStore((tell) => {
   const media = matchMedia(query);
   media.addEventListener('change', tell);
   return () => media.removeEventListener('change', tell);
-}, () => matchMedia(query).matches);
+}, () => matchMedia(query).matches, () => false);

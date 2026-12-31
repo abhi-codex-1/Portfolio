@@ -1,13 +1,11 @@
-import { defineConfig, type Plugin } from 'vite';
+import { createServer, defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { about, contact, education, profile, projects, skills, wins } from './src/data/profile';
+import { education, profile, projects, skills } from './src/data/profile';
 
 const site = 'https://abhijeetanandportfolio.vercel.app/';
 const name = `${profile.firstName} ${profile.lastName}`;
 const links = ['https://github.com/abhi-codex-1', 'https://www.linkedin.com/in/abhijeet2102'];
-const safe = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const list = (items: string[]) => `<ul>${items.map((item) => `<li>${item}</li>`).join('')}</ul>`;
 
 /** Who the page is about, in the form search engines read. Only what the page itself says: hidden claims count as spam. */
 const me = { '@id': `${site}#person` };
@@ -41,24 +39,25 @@ const graph = {
   ],
 };
 
-/** The words of the page for readers that do not run JavaScript. They come from the same file as the page itself. */
-const words = `
-      <h1>${name}</h1>
-      <p>${safe(profile.role.join(' '))}. ${profile.about}</p>
-      <h2>${about.label}</h2><p>${about.lead}</p><p>${about.now.before} ${about.now.strong} ${about.now.after} ${about.goal}</p>
-      <h2>${skills.label}</h2>${list([...skills.layers, ...skills.more].map((s) => `${s.title}: ${s.tools}`))}
-      <h2>${projects.label}</h2>${list(projects.list.map((p) => `<a href="${p.live}">${p.name}</a>: ${p.summary} ${p.detail} (<a href="${p.code}">code</a>)`))}
-      <h3>${projects.team.title}</h3>${list(projects.team.list.map((p) => `${p.name}: ${p.text}`))}
-      <h2>${education.label}</h2>${list(education.rows.map((r) => `${r.when}: ${r.title}, ${r.place}, ${r.result}`))}
-      <h2>${wins.label}</h2>${list(wins.rows.map((r) => `${r.when}: ${r.title}, ${r.result}. ${r.place}`))}
-      <h2>${contact.label}</h2><p>${contact.lead}</p>
-      <p><a href="mailto:${contact.email}">${contact.email}</a> <a href="${links[0]}">GitHub</a> <a href="${links[1]}">LinkedIn</a> <a href="/Abhijeet-Anand-Resume.pdf">Resume (PDF)</a></p>`;
+/** Renders the real page once, with a small Vite of its own that understands TypeScript. */
+async function renderPage() {
+  const server = await createServer({ configFile: false, plugins: [react()], appType: 'custom', logLevel: 'error', server: { middlewareMode: true, hmr: false, ws: false }, optimizeDeps: { noDiscovery: true } });
+  try {
+    const { prerender } = await server.ssrLoadModule('/src/prerender.tsx');
+    return prerender() as string;
+  } finally {
+    await server.close();
+  }
+}
 
 const forSearch: Plugin = {
   name: 'for-search',
-  transformIndexHtml: (html) => html
-    .replace('<!-- person -->', () => `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>`)
-    .replace('<!-- words -->', () => words),
+  transformIndexHtml: async (html, { bundle }) => {
+    const page = bundle ? await renderPage() : ''; // only when building
+    return html
+      .replace('<!-- person -->', () => `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>`)
+      .replace('<!-- page -->', () => page);
+  },
 };
 
 export default defineConfig({ plugins: [react(), tailwindcss(), forSearch] });

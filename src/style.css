@@ -46,6 +46,7 @@ html:has(dialog[open]) .menu { margin-right: var(--bar, 0px); }
 .first { position: absolute; inset: 0; container-type: size; pointer-events: none; }
 .first > div { --u: min(100cqw, 177.78cqh); position: absolute; left: 50%; top: calc(50% - .2583 * var(--u)); display: flex; font: 400 calc(.2651 * var(--u))/1 Anton, "Arial Narrow", sans-serif; text-transform: uppercase; white-space: nowrap; color: #c5331a; text-shadow: .006em .008em #8f2110, .012em .016em #76190c, .018em .024em #5d1208, .024em .032em #450c05, .03em .04em #2e0703, .05em .07em .06em #000, 0 0 .32em #ff5a1440; translate: -50% -6.41%; scale: 1.0388 1; }
 .first-letter { display: block; }
+[data-motion="off"] .first { display: none; } /* before React has read the setting */
 @container (orientation: portrait) {
   .first > div { top: calc(3.5% - 4.01cqw); font-size: 27.01cqw; scale: 1.0332 1; }
 }

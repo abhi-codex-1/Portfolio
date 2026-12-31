@@ -17,14 +17,27 @@
     <meta property="og:image:alt" content="The first page of the portfolio: the word PORTFOLIO, a 3D keypad and the name Abhijeet Anand" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- person -->
+    <script>
+      // The visitor's Motion setting, before the first paint. The same rule as in src/lib/settings.ts.
+      (() => {
+        let motion = null;
+        try { motion = localStorage.getItem('motion'); } catch {}
+        document.documentElement.dataset.motion = motion ?? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
+      })();
+    </script>
+    <noscript>
+      <style>
+        .first, .corner, .count, .drag-me { display: none !important; }
+        [data-in] { visibility: visible !important; }
+        [data-shown] :is(.mask > span, .rise) { opacity: 1 !important; transform: none !important; }
+      </style>
+    </noscript>
     <!-- The first name is drawn with it at once; loaded late, it would make the letters jump. -->
     <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2" crossorigin />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5a14'/%3E%3Cpath d='M16 6l8 20h-5l-1.300-4h-3.400L13 26H8z' fill='%231a0600'/%3E%3C/svg%3E" />
   </head>
   <body>
-    <div id="root"></div>
-    <noscript><!-- words -->
-    </noscript>
+    <div id="root"><!-- page --></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
